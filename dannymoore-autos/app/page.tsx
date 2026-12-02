@@ -15,6 +15,9 @@ function formatPrice(price: number) {
   }).format(price);
 }
 
+const CHRISTMAS_HERO_IMAGE =
+  "https://res.cloudinary.com/du6e7pzwg/image/upload/v1796077893/Festive_Santa_Claus_Holding_Presents___Christmas_Wallpaper_and_PNG_Image_t9jz0u.jpg";
+
 export default function Home() {
   const [cars, setCars] = useState<Car[]>([]);
   const [loading, setLoading] = useState(true);
@@ -61,6 +64,8 @@ export default function Home() {
 
       return matchesSearch && matchesBrand;
     });
+
+  
   }, [cars, search, activeBrand]);
 
   const displayedCars = showAll
@@ -70,61 +75,71 @@ export default function Home() {
   return (
     <main>
       {/* TOP BAR */}
-      <div className="topBar">
-        <span>• Mercedes GLE 350 receiving multiple enquiries</span>
-        <span>• Response time under 5 minutes</span>
+      <div className="topBar christmasTopBar">
+  <div className="christmasTopBarInner">
+    <span className="christmasTopBarLabel">
+      ✦ CHRISTMAS SPECIAL
+    </span>
+
+    <span className="christmasTopBarMessage">
+      Celebrate the season with a car worth remembering.
+    </span>
+
+    <a href="/cars" className="christmasTopBarLink">
+      Explore Collection <span>→</span>
+    </a>
       </div>
+    </div>
 
       {/* NAVBAR */}
      <Navbar />
+{/* CHRISTMAS HERO */}
+<section
+  className="hero christmasHero"
+  id="home"
+  style={{
+    backgroundImage: `url("${CHRISTMAS_HERO_IMAGE}")`,
+  }}
+>
+  <div className="christmasHeroOverlay"></div>
 
-      {/* HERO */}
-      <section className="hero" id="home">
-        <div className="heroContent">
-          <div className="heroBadge">
-            <span>✓</span>
-            VERIFIED VEHICLES
-          </div>
+  <div className="christmasHeroContent">
 
-          <h1>
-            Affordable
-            <br />
-            Cars
-            <br />
-            <span>in Lagos.</span>
-          </h1>
+    <div className="christmasHeroBadge">
+      ✦ CHRISTMAS SPECIAL
+    </div>
 
-          <p>
-            Drive home today. Fast approval. No pressure sales. Browse our
-            latest vehicles and find the right car for you.
-          </p>
+    <h1>
+      Celebrate Christmas
+      <br />
+      <span>In Style.</span>
+    </h1>
 
-          <div className="heroButtons">
-            <a href="#inventory" className="primaryButton">
-              Browse Inventory
-              <ArrowRight size={20} />
-            </a>
+    <p className="christmasHeroDescription">
+      Find your perfect ride this festive season.
+    </p>
 
-            <a href="#contact" className="secondaryButton">
-              Book Test Drive
-            </a>
-          </div>
+    <div className="heroButtons">
+      <a href="/cars" className="primaryButton christmasPrimaryButton">
+        Explore Cars
+        <ArrowRight size={19} />
+      </a>
 
-          <div className="responseTime">
-            <span>◷</span>
-            We respond within 5 minutes during business hours.
-          </div>
-        </div>
-      </section>
+      <a href="#contact" className="secondaryButton christmasSecondaryButton">
+        Contact Us
+      </a>
+    </div>
 
-      {/* TRUST BAR */}
-      <section className="trustBar">
-        <div>✓ Fast Approval</div>
-        <div>✓ All Credit Accepted</div>
-        <div>✓ No Hidden Fees</div>
-        <div>✓ 100+ Cars Sold</div>
-      </section>
+  </div>
+</section>
 
+{/* CHRISTMAS TRUST BAR */}
+<section className="trustBar christmasTrustBar">
+  <div>✓ Quality Vehicles</div>
+  <div>✓ Fast Approval</div>
+  <div>✓ No Hidden Fees</div>
+  <div>✓ Trusted Service</div>
+</section>
       {/* INVENTORY */}
       <section className="inventory" id="inventory">
         <div className="sectionHeader">
@@ -250,18 +265,10 @@ export default function Home() {
               ))}
             </div>
 
-            {filteredCars.length > 6 && (
-              <button
-                className="inventoryMore"
-                onClick={() => setShowAll((value) => !value)}
-              >
-                {showAll ? "View Less" : "View All Cars"}
-                <ArrowRight
-                  size={19}
-                  className={showAll ? "rotateArrow" : ""}
-                />
-              </button>
-            )}
+            <a href="/cars" className="inventoryMore">
+              View All Cars
+              <ArrowRight size={19} />
+            </a>
           </>
         )}
       </section>

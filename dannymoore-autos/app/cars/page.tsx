@@ -11,6 +11,9 @@ import {
 import Navbar from "@/components/Navbar";
 import { getCars, Car } from "@/services/carService";
 
+const CARS_CHRISTMAS_HERO_IMAGE =
+  "https://res.cloudinary.com/du6e7pzwg/image/upload/v1796072184/Merry_Christmas_Happy_New_Year_1_civlcb.jpg";
+
 function formatPrice(price: number) {
   return new Intl.NumberFormat("en-NG", {
     style: "currency",
@@ -76,7 +79,23 @@ export default function CarsPage() {
       <Navbar />
 
       {/* PAGE HERO */}
-      <section className="carsHero">
+      <section
+  className="carsHero"
+  style={{
+    backgroundImage: `
+      linear-gradient(
+        90deg,
+        rgba(5, 12, 22, 0.88) 0%,
+        rgba(5, 12, 22, 0.65) 50%,
+        rgba(5, 12, 22, 0.25) 100%
+      ),
+      url("${CARS_CHRISTMAS_HERO_IMAGE}")
+    `,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+  }}
+>
         <div>
           <p className="eyebrow">DANNYMOORE AUTOS</p>
 
